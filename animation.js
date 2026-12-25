@@ -585,9 +585,6 @@
 // V4.5 - CUSTOM NAILONG ANIMATION SYSTEM
 // ==========================================
 
-    const NAILONG_REACTION =
-    "characters/216019.gif";
-
 
     // ======================================
     // PANGGUNG CHIBI
@@ -625,21 +622,6 @@
         visual.appendChild(canvas);
 
 
-        // ==================================
-        // GIF NAILONG PENGANTIN
-        // ==================================
-
-        const nailong =
-            document.createElement("img");
-
-        nailong.className = "nailong-wedding";
-
-        nailong.alt = "Nailong pengantin";
-
-        nailong.hidden = true;
-
-        
-
         weddingScene.appendChild(visual);
 
         const ctx = canvas.getContext("2d");
@@ -652,15 +634,11 @@
 
                 canvas: canvas,
 
-                nailong: nailong,
-
                 element: weddingScene,
 
                 active: false,
 
-                start: 0,
-
-                mascotVisible: false
+                start: 0
 
             };
 
@@ -1026,51 +1004,6 @@
             bikeVideo.controls = true;
 
         }
-
-    }
-
-
-    // ======================================
-    // ANIMASI NAILONG MENOLAK JAWABAN
-    // ======================================
-
-    const gameResult =
-        document.getElementById("gameResult");
-
-    const reactionGif =
-        document.getElementById("nailongReaction");
-
-    function updateReaction() {
-
-        if (!gameResult || !reactionGif) return;
-
-        if (!gameResult.hidden) {
-
-            reactionGif.src =
-                NAILONG_REACTION;
-
-        } else {
-
-            reactionGif.removeAttribute("src");
-
-        }
-
-    }
-
-    if (gameResult && reactionGif) {
-
-        const gameObserver =
-            new MutationObserver(updateReaction);
-
-        gameObserver.observe(gameResult, {
-
-            attributes: true,
-
-            attributeFilter: ["hidden"]
-
-        });
-
-        updateReaction();
 
     }
 
