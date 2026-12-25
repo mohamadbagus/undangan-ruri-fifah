@@ -1,0 +1,700 @@
+
+/* ==========================================
+   V.4.1 - ROMANTIC STORY EDITION
+========================================== */
+
+
+/* ==========================================
+   CINEMATIC COVER ANIMATION
+========================================== */
+
+.cover {
+
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    background: var(--green);
+
+}
+
+.cover::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+
+        linear-gradient(
+            rgba(15, 30, 22, 0.40),
+            rgba(15, 30, 22, 0.85)
+        ),
+
+        url("assets/images/cover.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    animation: cinematicZoom 15s ease-out forwards;
+
+}
+
+.cover-content {
+
+    position: relative;
+
+    background: rgba(20, 30, 25, 0.15);
+
+    backdrop-filter: blur(3px);
+
+    animation: coverEntrance 1.5s ease;
+
+}
+
+.cover h1 {
+
+    animation: textEntrance 1.8s ease;
+
+}
+
+@keyframes cinematicZoom {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.15);
+    }
+
+}
+
+@keyframes coverEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+@keyframes textEntrance {
+
+    from {
+        opacity: 0;
+        letter-spacing: 8px;
+    }
+
+    to {
+        opacity: 1;
+        letter-spacing: 0;
+    }
+
+}
+
+
+/* ==========================================
+   ANIMASI FOTO MEMPELAI
+========================================== */
+
+.portrait {
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+
+    transition:
+
+        transform 0.8s ease,
+        box-shadow 0.8s ease;
+
+}
+
+.portrait img {
+
+    transition: transform 0.9s ease;
+
+}
+
+.portrait:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow: 0 22px 40px rgba(0, 0, 0, 0.18);
+
+}
+
+.portrait:hover img {
+
+    transform: scale(1.09);
+
+}
+
+
+/* ==========================================
+   KISAH KITA
+========================================== */
+
+.story-section {
+
+    background: #eeeade;
+
+}
+
+.story-intro {
+
+    max-width: 500px;
+
+    margin: 20px auto 45px;
+
+    color: #666;
+
+}
+
+.timeline {
+
+    position: relative;
+
+    max-width: 650px;
+
+    margin: 35px auto;
+
+    padding-left: 35px;
+
+    border-left: 1px solid var(--gold);
+
+    text-align: left;
+
+}
+
+.timeline-item {
+
+    position: relative;
+
+    margin-bottom: 35px;
+
+}
+
+.timeline-item:last-child {
+
+    margin-bottom: 0;
+
+}
+
+.timeline-dot {
+
+    position: absolute;
+
+    left: -42px;
+    top: 30px;
+
+    width: 14px;
+    height: 14px;
+
+    background: var(--gold);
+
+    border: 3px solid #eeeade;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 2px var(--gold);
+
+}
+
+.story-card {
+
+    padding: 25px;
+
+    background: var(--white);
+
+    border: 1px solid #ded9c7;
+
+    border-radius: 12px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+
+    transition: 0.4s;
+
+}
+
+.story-card:hover {
+
+    transform: translateX(5px);
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+
+}
+
+.story-date {
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    color: #987b43;
+
+    text-transform: uppercase;
+
+}
+
+.story-card h3 {
+
+    color: var(--green);
+
+    font-weight: normal;
+
+    font-size: 25px;
+
+    margin: 10px 0 15px;
+
+}
+
+.story-card p {
+
+    color: #666;
+
+    font-size: 14px;
+
+    line-height: 1.9;
+
+}
+
+
+/* ==========================================
+   RANDOM MEMORIES GALLERY
+========================================== */
+
+.memories-section {
+
+    background: #e8e4d8;
+
+    overflow: hidden;
+
+}
+
+.gallery-description {
+
+    max-width: 500px;
+
+    margin: 20px auto 40px;
+
+    color: #666;
+
+}
+
+.memories-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 35px;
+
+    max-width: 650px;
+
+    margin: 50px auto;
+
+    padding: 10px;
+
+}
+
+.polaroid {
+
+    --tilt: -4deg;
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    background: #fffdf7;
+
+    border: 10px solid #fffdf7;
+
+    border-bottom-width: 35px;
+
+    border-radius: 3px;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+
+    transform: rotate(var(--tilt));
+
+    transition:
+
+        transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+
+        box-shadow 0.6s ease;
+
+}
+
+.polaroid:nth-child(2) {
+
+    --tilt: 4deg;
+
+    margin-top: 18px;
+
+}
+
+.polaroid:nth-child(3) {
+
+    --tilt: 3deg;
+
+    margin-top: -8px;
+
+}
+
+.polaroid:nth-child(4) {
+
+    --tilt: -3deg;
+
+}
+
+.polaroid img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.8s ease;
+
+}
+
+.polaroid:hover:not(:disabled) {
+
+    z-index: 5;
+
+    transform: rotate(0deg) translateY(-8px);
+
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.20);
+
+}
+
+.polaroid:hover:not(:disabled) img {
+
+    transform: scale(1.06);
+
+}
+
+.memories-caption {
+
+    color: #777;
+
+    font-style: italic;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* ==========================================
+   ANIMASI FOTO SAAT SCROLL
+========================================== */
+
+.photo-motion-enabled .photo-animate {
+
+    opacity: 0;
+
+    transform:
+
+        translateY(45px)
+        scale(0.92)
+        rotate(var(--tilt, 0deg));
+
+    transition:
+
+        opacity 0.9s ease,
+
+        transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+
+        box-shadow 0.6s ease;
+
+}
+
+.photo-motion-enabled .photo-animate.photo-visible {
+
+    opacity: 1;
+
+    transform:
+
+        translateY(0)
+        scale(1)
+        rotate(var(--tilt, 0deg));
+
+}
+
+.photo-motion-enabled .portrait.photo-visible:hover {
+
+    transform: translateY(-8px);
+
+}
+
+.photo-motion-enabled .polaroid.photo-visible:hover:not(:disabled) {
+
+    transform: rotate(0deg) translateY(-8px);
+
+}
+
+
+/* ==========================================
+   POPUP FOTO ANIMATION
+========================================== */
+
+#photoDialog[open] {
+
+    animation: popupEntrance 0.4s ease;
+
+}
+
+#photoDialog[open]::backdrop {
+
+    animation: backdropEntrance 0.4s ease;
+
+}
+
+@keyframes popupEntrance {
+
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+@keyframes backdropEntrance {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* ==========================================
+   GOOGLE MAPS
+========================================== */
+
+.map-button {
+
+    margin-top: 25px;
+
+}
+
+
+/* ==========================================
+   BAGIKAN UNDANGAN
+========================================== */
+
+.share-section {
+
+    background: var(--cream);
+
+}
+
+.share-card {
+
+    max-width: 500px;
+
+    margin: 30px auto;
+
+    padding: 25px;
+
+    background: var(--white);
+
+    border: 1px solid #ded9c7;
+
+    border-radius: 15px;
+
+    text-align: left;
+
+}
+
+.share-card label {
+
+    display: block;
+
+    font-size: 13px;
+
+    color: var(--green);
+
+    margin: 12px 0;
+
+}
+
+.share-card input {
+
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    font: inherit;
+
+    font-size: 14px;
+
+}
+
+.share-card input:focus {
+
+    outline: 2px solid var(--gold);
+
+}
+
+.smart-button {
+
+    width: 100%;
+
+    padding: 13px 20px;
+
+    margin-top: 12px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: var(--green);
+
+    color: white;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+
+}
+
+.smart-button:hover:not(:disabled) {
+
+    background: var(--dark);
+
+    transform: translateY(-2px);
+
+}
+
+.smart-button:disabled {
+
+    cursor: not-allowed;
+
+    opacity: 0.5;
+
+}
+
+#shareStatus {
+
+    margin-top: 10px;
+
+    font-size: 12px;
+
+    color: var(--green);
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 480px) {
+
+    .navigation {
+
+        gap: 10px;
+
+    }
+
+    .navigation a {
+
+        font-size: 11px;
+
+    }
+
+    .timeline {
+
+        padding-left: 22px;
+
+    }
+
+    .timeline-dot {
+
+        left: -29px;
+
+    }
+
+    .story-card {
+
+        padding: 20px;
+
+    }
+
+    .story-card h3 {
+
+        font-size: 21px;
+
+    }
+
+    .memories-grid {
+
+        gap: 17px;
+
+        padding: 2px;
+
+    }
+
+    .polaroid {
+
+        border-width: 6px;
+
+        border-bottom-width: 25px;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cover::before,
+    .cover-content,
+    .cover h1,
+    #photoDialog {
+
+        animation: none !important;
+
+    }
+
+    .photo-motion-enabled .photo-animate,
+    .photo-motion-enabled .photo-animate.photo-visible {
+
+        opacity: 1;
+
+        transform: rotate(var(--tilt, 0deg));
+
+        transition: none !important;
+
+    }
+
+}

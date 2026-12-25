@@ -1,0 +1,613 @@
+
+/* ==========================================
+   V4.5 - CUSTOM NAILONG EDITION
+========================================== */
+
+
+/* ==========================================
+   PANGGUNG ANIMASI CHIBI
+========================================== */
+
+.wedding-stage {
+
+    position: relative;
+
+    width: 100%;
+    max-width: 720px;
+
+    margin: 0 auto 35px;
+
+    overflow: hidden;
+
+    background: #fff0f5;
+
+    border: 1px solid #f3c5d7;
+    border-radius: 24px;
+
+    box-shadow: 0 12px 35px #e7548015;
+
+}
+
+.wedding-visual {
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.wedding-visual canvas {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+}
+
+
+/* ==========================================
+   NAILONG PENGANTIN
+========================================== */
+
+.nailong-wedding {
+
+    position: absolute;
+
+    bottom: 0;
+
+    left: -25%;
+
+    width: clamp(70px, 22%, 150px);
+
+    height: auto;
+
+    z-index: 10;
+
+    pointer-events: none;
+
+    transform: translateX(-50%);
+
+    filter: drop-shadow(
+        0 5px 8px #00000015
+    );
+
+}
+
+
+/* ==========================================
+   TOMBOL PUTAR ULANG
+========================================== */
+
+.replay-animation {
+
+    padding: 10px 22px;
+
+    margin: 12px auto 18px;
+
+    background: white;
+
+    color: #a82e58;
+
+    border: 1px solid #e75480;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+}
+
+.replay-animation:hover {
+
+    background: #e75480;
+
+    color: white;
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ==========================================
+   TALI IKATAN KEDUA MEMPELAI
+========================================== */
+
+.couple-container {
+
+    --photo-height: clamp(130px, 33vw, 280px);
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 210px)
+
+        minmax(36px, 90px)
+
+        minmax(0, 210px);
+
+    align-items: start;
+
+    justify-content: center;
+
+    gap: 0;
+
+    max-width: 550px;
+
+    margin: 35px auto;
+
+}
+
+.couple-container .person {
+
+    width: 100%;
+
+    min-width: 0;
+
+    max-width: none;
+
+}
+
+.couple-container .portrait {
+
+    width: 100%;
+
+    height: var(--photo-height);
+
+}
+
+.love-knot {
+
+    display: flex;
+
+    align-items: center;
+
+    height: 36px;
+
+    margin-top: calc(
+        var(--photo-height) / 2 - 18px
+    );
+
+}
+
+.love-knot::before,
+.love-knot::after {
+
+    content: "";
+
+    flex: 1;
+
+    height: 4px;
+
+    background:
+
+        repeating-linear-gradient(
+
+            45deg,
+
+            #e75480 0px,
+
+            #e75480 4px,
+
+            #ffc9db 4px,
+
+            #ffc9db 8px
+
+        );
+
+}
+
+.love-knot span {
+
+    font-size: 32px;
+
+    color: #e75480;
+
+    animation: knotBeat 2s infinite;
+
+}
+
+@keyframes knotBeat {
+
+    0%, 100% {
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        transform: scale(1.15);
+
+    }
+
+}
+
+
+/* ==========================================
+   NAILONG NAIK SEPEDA
+========================================== */
+
+.bike-track {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 320px;
+
+    margin: 15px auto 30px;
+
+    overflow: hidden;
+
+    border-radius: 25px;
+
+}
+
+#nailongBike {
+
+    display: block;
+
+    width: 100%;
+
+    max-height: 240px;
+
+    object-fit: contain;
+
+    border-radius: 20px;
+
+}
+
+
+/* ==========================================
+   NAILONG MINI GAME
+========================================== */
+
+.quiz-reaction {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin: 20px auto;
+
+}
+
+.quiz-gif {
+
+    display: block;
+
+    width: 160px;
+
+    max-width: 100%;
+
+    height: auto;
+
+    border-radius: 15px;
+
+}
+
+.game-result:not([hidden]) .quiz-gif {
+
+    animation: nailongEntrance 0.6s ease;
+
+}
+
+@keyframes nailongEntrance {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(25px) scale(0.65);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+
+/* ==========================================
+   BALON PERCAKAPAN
+========================================== */
+
+.speech-bubble {
+
+    position: relative;
+
+    padding: 12px 24px;
+
+    background: #ffd8e8;
+
+    color: #a82e58;
+
+    border-radius: 25px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    box-shadow: 0 6px 20px #e7548015;
+
+}
+
+.speech-bubble::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    top: -9px;
+
+    transform: translateX(-50%);
+
+    border-left: 9px solid transparent;
+
+    border-right: 9px solid transparent;
+
+    border-bottom: 10px solid #ffd8e8;
+
+}
+
+
+/* ==========================================
+   JAWABAN KEJUTAN
+========================================== */
+
+.game-result:not([hidden]) .quiz-answer {
+
+    animation:
+
+        answerEntrance 0.6s ease 3.2s both;
+
+}
+
+@keyframes answerEntrance {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px) scale(0.85);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+
+/* ==========================================
+   RESPONSIVE HP
+========================================== */
+
+@media (max-width: 480px) {
+
+    .couple-container .person h3 {
+
+        font-size: 18px;
+
+        overflow-wrap: anywhere;
+
+    }
+
+    .couple-container .person p {
+
+        font-size: 11px;
+
+    }
+
+    .love-knot span {
+
+        font-size: 25px;
+
+    }
+
+    .quiz-gif {
+
+        width: 130px;
+
+    }
+
+    .bike-track {
+
+        max-width: 240px;
+
+    }
+
+}
+
+
+/* ==========================================
+   AKSESIBILITAS
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+    /* HILANGKAN NAILONG LAMA DI PANGGUNG CHIBI */
+.wedding-visual > .nailong-wedding {
+    display: none !important;
+}
+
+}
+
+/* ==========================================
+   CUTE NAILONG SCRAPBOOK FRAME
+========================================== */
+
+#story .bike-track {
+    position: relative;
+    width: 82%;
+    max-width: 280px;
+    margin: 45px auto 55px;
+    padding: 12px 12px 30px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #ffe0ed,
+        #ffbdd8
+    );
+
+    border: 3px solid white;
+    border-radius: 28px;
+    outline: 2px dashed #efa0c1;
+    outline-offset: 5px;
+
+    overflow: visible;
+
+    box-shadow:
+        0 12px 30px #e7548040,
+        0 0 25px #ffb6d940;
+
+    animation: cuteFrameGlow 3s ease-in-out infinite;
+}
+
+/* VIDEO NAILONG */
+
+#story #nailongBike {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+
+    object-fit: contain;
+    border-radius: 20px;
+
+    border: 2px solid white;
+    box-sizing: border-box;
+}
+
+/* PITA PINK */
+
+#story .bike-track::before {
+    content: "🎀";
+    position: absolute;
+    top: -35px;
+    left: 50%;
+
+    font-size: 48px;
+    z-index: 5;
+
+    filter: drop-shadow(0 4px 5px #e7548030);
+
+    animation: cuteRibbon 3s ease-in-out infinite;
+}
+
+/* HIASAN LOVE DAN BINTANG */
+
+#story .bike-track::after {
+    content: "✦ ♡ ✧ ♡ ✦";
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+
+    width: 100%;
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 8px;
+    color: #e75480;
+
+    pointer-events: none;
+
+    animation: cuteSparkle 2s ease-in-out infinite;
+}
+
+/* ANIMASI CAHAYA BINGKAI */
+
+@keyframes cuteFrameGlow {
+    0%, 100% {
+        box-shadow:
+            0 12px 30px #e7548030,
+            0 0 15px #ffb6d950;
+    }
+
+    50% {
+        box-shadow:
+            0 15px 35px #e7548050,
+            0 0 40px #ff8fc980;
+    }
+}
+
+/* ANIMASI PITA */
+
+@keyframes cuteRibbon {
+    0%, 100% {
+        transform: translateX(-50%) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(-6px)
+                   rotate(8deg);
+    }
+}
+
+/* ANIMASI LOVE DAN BINTANG */
+
+@keyframes cuteSparkle {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 480px) {
+    #story .bike-track {
+        max-width: 230px;
+    }
+}
+
+/* AKSESIBILITAS */
+
+@media (prefers-reduced-motion: reduce) {
+    #story .bike-track,
+    #story .bike-track::before,
+    #story .bike-track::after {
+        animation: none !important;
+    }
+}
+
