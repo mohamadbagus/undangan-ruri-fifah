@@ -191,7 +191,7 @@ a:focus-visible {
             rgba(166, 46, 88, 0.50)
         ),
 
-        url("assets/images/cover.jpg");
+        url("images/cover.jpg");
 
     background-size: cover;
 

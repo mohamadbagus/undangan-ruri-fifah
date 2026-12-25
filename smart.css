@@ -33,7 +33,7 @@
             rgba(15, 30, 22, 0.85)
         ),
 
-        url("assets/images/cover.jpg");
+        url("images/cover.jpg");
 
     background-size: cover;
     background-position: center;
